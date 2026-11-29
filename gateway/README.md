@@ -113,3 +113,14 @@ curl -H "Authorization: Bearer $GATEWAY_TOKEN" -X POST http://127.0.0.1:8787/v1/
 ينفذ diagnostic طلباً حقيقياً صغيراً باستخدام نفس `GeminiClient` الذي يستخدمه scoring، ويعيد حالات مثل `ready` و`not_configured` و`auth_failed` و`quota` و`network_error` و`timeout` فقط. لا يعيد المفتاح أو جزءاً منه أو hash أو headers أو environment dump. يجب أن تكون `pipeline`, `python`, `ffmpeg`, و`storage` جاهزة قبل الضغط على CUT IT، وإذا كان llm هو Gemini فيجب أن تكون حالة diagnostic جاهزة.
 
 عند بدء مهمة Gemini، يضع Gateway المفتاح في `GEMINI_API_KEY` لعملية Pipeline الابنة ويضبط `PUBLIKCLIP_DISABLE_LOCAL_SECRETS=1`. تشمل الأخطاء المستقرة `GEMINI_NOT_CONFIGURED` و`GEMINI_AUTH_FAILED` و`GEMINI_QUOTA_EXCEEDED` و`GEMINI_TIMEOUT` و`PIPELINE_UNAVAILABLE` و`FFMPEG_UNAVAILABLE`. Android ينفذ **TEST SYSTEM** قبل **CUT IT** ولا ينشئ job إذا فشل أي فحص.
+
+## التشغيل الآلي للاختبارات
+
+من جذر المستودع:
+
+```bash
+pip install -r gateway/requirements-dev.txt
+python -m pytest gateway/tests -q
+```
+
+ملف `requirements-dev.txt` يجمع متطلبات التشغيل مع `pytest` فقط لبيئة التطوير.
